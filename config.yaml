@@ -1,0 +1,26 @@
+# Smartclass PPT Extractor Configuration
+# Default values; override via command-line options
+
+cookie_file: "./cookies.txt"
+output_dir: "./output"
+auto_confirm: false
+
+# Frame extraction parameters (Settle Detection Algorithm)
+# Waits for slide transition animation to finish, captures when stable.
+extraction:
+  sample_rate: 0.8            # Detection sampling rate (0.8s ≈ 1.25 fps)
+  skip_start_seconds: 3.0     # Skip first N seconds of video
+  resize_width: 1280          # Resize frames to this width for processing
+  settle_frames: 3            # Consecutive stable frames to confirm slide settled
+  settle_similarity: 0.85     # Adjacent-frame histogram correlation for "stable"
+  settle_tail_similarity: 0.78 # First-vs-last frame correlation (catches slow fades)
+  change_similarity: 0.94     # Below this = frame changed vs last saved slide (higher = easier to detect change)
+  change_dhash: 15            # Above this dHash distance = frame changed vs last saved slide
+  cooldown_seconds: 1.0       # Skip N seconds after capturing a slide
+
+# Video classification parameters
+classifier:
+  sample_duration: 60         # Seconds to analyze for content-based classification
+  avg_similarity_threshold: 0.90
+  edge_density_threshold: 0.05
+  white_ratio_threshold: 0.30
